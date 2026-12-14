@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎉 ¡Gracias por tu Compra! Revisa tu Correo Electrónico</title>
+  <meta name="description" content="¡Tu compra fue confirmada! Todo tu material ya fue enviado al correo electrónico registrado al momento de la compra.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Outfit', 'Baloo 2', sans-serif;
+    }
+
+    /* Checkmark pop-in animation */
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop-in {
+      animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Gentle floating badge */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-soft {
+      animation: floatSoft 3s ease-in-out infinite;
+    }
+
+    /* Subtle pulse ring around success icon */
+    @keyframes pingRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pingRing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50 via-white to-amber-50/50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP CONFIRMATION BAR -->
+  <div class="sticky top-0 z-50 bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-2.5 text-center text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-center gap-2">
+      <span class="bg-amber-300 text-slate-950 px-3 py-0.5 rounded-full font-black uppercase tracking-wider shadow-sm">
+        ✅ ¡PEDIDO CONFIRMADO!
+      </span>
+      <span>Tu acceso digital fue enviado a tu correo electrónico</span>
+    </div>
+  </div>
+
+  <!-- MAIN THANK YOU SECTION -->
+  <main class="flex-1 py-10 sm:py-14 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- Main Hero Card -->
+      <div class="rounded-3xl bg-white p-6 sm:p-10 shadow-2xl border-2 border-emerald-200 text-center relative overflow-hidden">
+        <!-- Decorative soft blobs -->
+        <div class="absolute -top-16 -left-16 w-40 h-40 rounded-full bg-sky-100/70 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 -right-16 w-40 h-40 rounded-full bg-amber-100/80 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <!-- Animated Check Icon -->
+          <div class="relative inline-flex items-center justify-center mb-5 animate-pop-in">
+            <span class="absolute w-20 h-20 rounded-full bg-emerald-400/40 pulse-ring"></span>
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-xl">
+              <i data-lucide="check" class="w-10 h-10 stroke-[3]"></i>
+            </div>
+          </div>
+
+          <div class="inline-block bg-amber-200 text-purple-950 font-black text-xs px-4 py-1.5 rounded-full uppercase tracking-wider mb-3 shadow-sm">
+            🎉 ¡COMPRA REALIZADA CON ÉXITO!
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-black text-purple-950 leading-tight">
+            ¡Muchas Gracias por tu Compra!
+          </h1>
+
+          <p class="mt-4 text-base sm:text-lg font-bold text-slate-600 max-w-xl mx-auto leading-relaxed">
+            ¡Bienvenido(a)! Todo el material que adquiriste en tu pedido 
+            <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-lg font-extrabold">ya fue enviado automáticamente</span> 
+            al correo electrónico que registraste al momento de la compra.
+          </p>
+
+          <!-- Highlight Email Box -->
+          <div class="mt-7 max-w-lg mx-auto rounded-2xl bg-gradient-to-r from-sky-50 via-indigo-50 to-purple-50 border border-sky-200 p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm float-soft">
+            <div class="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-md">
+              <i data-lucide="mail-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="font-display text-base sm:text-lg font-black text-purple-950">
+                Revisa tu Correo Electrónico Ahora
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 font-semibold mt-0.5">
+                En pocos minutos recibirás el mensaje con tus enlaces directos de acceso y descarga.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 EASY STEPS TO ACCESS -->
+      <div class="mt-10">
+        <div class="text-center mb-6">
+          <span class="inline-block bg-purple-100 text-purple-800 font-extrabold text-xs px-4 py-1 rounded-full uppercase tracking-wider mb-2">
+            📌 Cómo acceder paso a paso
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-black text-purple-950">
+            3 Pasos Rápidos para Empezar
+          </h2>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-3">
+          <!-- Step 1 -->
+          <div class="rounded-2xl bg-white p-5 border border-slate-200 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-200 text-center">
+            <div class="w-11 h-11 mx-auto rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-display text-xl font-black mb-3">
+              1
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-base">Abre tu Bandeja</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-600 font-medium">
+              Entra al mismo correo que usaste en el formulario de compra y busca nuestro mensaje de bienvenida.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-2xl bg-white p-5 border border-slate-200 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-200 text-center">
+            <div class="w-11 h-11 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-display text-xl font-black mb-3">
+              2
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-base">Revisa Spam o Promociones</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-600 font-medium">
+              Si no lo ves en tu bandeja principal, revisa la carpeta de <strong>Spam</strong>, <strong>Correo no deseado</strong> o <strong>Promociones</strong>.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="rounded-2xl bg-white p-5 border border-slate-200 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-200 text-center">
+            <div class="w-11 h-11 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-display text-xl font-black mb-3">
+              3
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-base">¡Descarga e Imprime!</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-600 font-medium">
+              Haz clic en el enlace del correo para acceder a todos tus archivos en PDF (A4) y disfrutarlos con los niños.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPPORT & LIFETIME NOTE -->
+      <div class="mt-8 rounded-2xl bg-amber-50/80 border border-amber-200 p-5 sm:p-6 text-center shadow-sm">
+        <div class="flex items-center justify-center gap-2 text-purple-950 font-extrabold text-sm sm:text-base">
+          <i data-lucide="heart-handshake" class="w-5 h-5 text-rose-500"></i>
+          <span>¿Necesitas ayuda o escribiste mal tu correo?</span>
+        </div>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600 font-medium max-w-xl mx-auto">
+          No te preocupes: tu acceso está 100% garantizado. Si después de 10 minutos no encuentras el correo (incluso en Spam), contáctanos por nuestro canal de soporte indicando tu nombre y correo de compra para reenviarte el acceso de inmediato.
+        </p>
+        <div class="mt-4 flex flex-wrap justify-center gap-4 text-xs font-bold text-slate-500">
+          <span class="flex items-center gap-1"><i data-lucide="infinity" class="w-4 h-4 text-purple-600"></i> Acceso Vitalicio</span>
+          <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i> Garantía de 7 Días</span>
+          <span class="flex items-center gap-1"><i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Material Listo para Imprimir</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 text-center border-t border-slate-800">
+    <div class="max-w-4xl mx-auto px-4">
+      <p class="font-bold text-slate-300">Mini Libritos &amp; Actividades Educativas — Acceso Digital</p>
+      <p class="mt-1">© 2026 Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Lucide Icons + Gentle Confetti Celebration -->
+  <script>
+    lucide.createIcons();
+
+    // Lightweight celebratory confetti burst on load
+    (function () {
+      var canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width = window.innerWidth;
+      var h = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', function () {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      var colors = ['#10b981', '#0ea5e9', '#f59e0b', '#ec4899', '#8b5cf6'];
+      var pieces = [];
+      for (var i = 0; i < 75; i++) {
+        pieces.push({
+          x: Math.random() * w,
+          y: Math.random() * -h,
+          size: 5 + Math.random() * 6,
+          color: colors[i % colors.length],
+          speedY: 2 + Math.random() * 3.5,
+          speedX: -1.5 + Math.random() * 3,
+          rot: Math.random() * 360,
+          rotSpeed: -4 + Math.random() * 8,
+          opacity: 1
+        });
+      }
+
+      var frame = 0;
+      function draw() {
+        frame++;
+        ctx.clearRect(0, 0, w, h);
+        var active = false;
+
+        for (var i = 0; i < pieces.length; i++) {
+          var p = pieces[i];
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += p.rotSpeed;
+          if (frame > 130) {
+            p.opacity = Math.max(0, p.opacity - 0.02);
+          }
+          if (p.opacity > 0 && p.y < h + 20) {
+            active = true;
+            ctx.save();
+            ctx.globalAlpha = p.opacity;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+        }
+
+        if (active && frame < 220) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          canvas.remove();
+        }
+      }
+
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
